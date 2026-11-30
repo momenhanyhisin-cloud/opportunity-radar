@@ -1,0 +1,11 @@
+# WorkBuddy 内部标记文件（含应用 ID，不入库）
+.wbapp_*.genie
+*.genie
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+.vscode/
+.idea/

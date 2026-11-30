@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学术机会雷达 · 管理后台</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>🛠️ 学术机会雷达 · 管理后台</h1>
+      <div class="subtitle" id="subtitle" data-i18n="a_subtitle">机会条目在线管理</div>
+    </div>
+    <div class="head-right">
+      <div class="badge-gen" id="genbadge" data-i18n="a_badge">仅管理员可用</div>
+      <button class="lang-toggle" id="langToggle" title="Switch language / 切换语言">EN</button>
+      <div id="authArea"></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 非管理员 / 未登录 闸门 -->
+  <div class="gate" id="gate" hidden>
+    <div class="big">🔒</div>
+    <h3 id="gateTitle" data-i18n="gate_title_need">需要管理员权限</h3>
+    <p id="gateText" data-i18n="gate_text_need">请先登录管理员账号；登录后自动返回本页。</p>
+    <a href="index.html" data-i18n="back_home">← 返回主站</a>
+  </div>
+
+  <!-- 管理区 -->
+  <div id="adminArea" hidden>
+    <div class="panel">
+      <div class="admin-bar">
+        <h2 data-i18n="entries">📋 机会条目</h2>
+        <button class="btn-sub" id="btnNew" data-i18n="btn_new">＋ 新增条目</button>
+        <button class="btn-ghost" id="btnBatchToggle" data-i18n="btn_batch">📥 批量导入</button>
+        <button class="btn-ghost" id="btnRefresh" data-i18n="btn_refresh">↻ 刷新</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="admin-table" id="adminTable">
+          <thead><tr>
+            <th>ID</th><th data-i18n="th_name">名称</th><th data-i18n="th_disctype">学科 / 类型</th><th data-i18n="th_level">等级</th>
+            <th data-i18n="th_sortdate">排序日期</th><th data-i18n="th_status">当前状态</th><th data-i18n="th_ops">操作</th>
+          </tr></thead>
+          <tbody id="adminRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" id="batchPanel" hidden>
+      <div class="admin-bar"><h2 data-i18n="batch_title">📥 批量导入（JSON）</h2></div>
+      <div class="note" style="border-top:none" data-i18n-html="batch_note">
+        粘贴 JSON 数组，每项字段与表单一致：<b>name_cn、type、discipline、deadline_sort 必填</b>；
+        deadline_sort 格式 YYYY-MM-DD（常年开放填 9999-12-31）。
+      </div>
+      <div style="padding:16px 20px 20px">
+        <textarea class="batch-area" id="batchText" style="width:100%;min-height:170px;border:1px solid var(--line);border-radius:9px;padding:12px;font-family:Consolas,Menlo,monospace;font-size:12.5px;outline:none" data-i18n-ph="batch_ph" placeholder='[{"name_cn":"示例会议 2027", ...}]'></textarea>
+        <div class="ferr" id="batchMsg"></div>
+        <button class="btn-sub" id="btnBatchRun" style="margin-top:8px" data-i18n="b_run">开始导入</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 登录弹窗（auth.js 绑定） -->
+<div class="modal-mask" id="loginModal" hidden>
+  <div class="modal">
+    <div class="modal-head"><b data-i18n="m_title">登录 / 注册</b><span class="modal-close" id="loginClose">×</span></div>
+    <div class="seg" id="loginSeg">
+      <button type="button" class="seg-btn active" data-m="email" data-i18n="m_seg_email">邮箱验证码</button>
+      <button type="button" class="seg-btn" data-m="phone" data-i18n="m_seg_phone">手机验证码</button>
+    </div>
+    <form id="loginEmailForm" class="login-form">
+      <input type="email" id="loginEmail" data-i18n-ph="ph_email" placeholder="邮箱地址" required autocomplete="email">
+      <div class="row">
+        <input type="text" id="emailCode" data-i18n-ph="ph_code" placeholder="验证码" maxlength="6" required inputmode="numeric">
+        <button type="button" class="btn-ghost" id="sendEmailCode" data-i18n="btn_code">获取验证码</button>
+      </div>
+      <div class="ferr" id="emailErr"></div>
+      <button type="submit" class="btn-main" data-i18n="btn_login">登录 / 注册</button>
+    </form>
+    <form id="loginPhoneForm" class="login-form" hidden>
+      <input type="tel" id="loginPhone" data-i18n-ph="ph_phone" placeholder="手机号（11 位）" maxlength="11" required>
+      <div class="row">
+        <input type="text" id="phoneCode" data-i18n-ph="ph_code" placeholder="验证码" maxlength="6" required inputmode="numeric">
+        <button type="button" class="btn-ghost" id="sendPhoneCode" data-i18n="btn_code">获取验证码</button>
+      </div>
+      <div class="ferr" id="phoneErr"></div>
+      <button type="submit" class="btn-main" data-i18n="btn_login">登录 / 注册</button>
+    </form>
+    <div class="divider"><span data-i18n="m_or">或</span></div>
+    <button type="button" class="btn-wechat" id="wechatLoginBtn" data-i18n="m_wechat">💬 微信登录</button>
+    <div class="ferr center" id="loginErr"></div>
+    <p class="login-tip" data-i18n="m_tip">未注册的邮箱 / 手机号验证后将自动注册</p>
+  </div>
+</div>
+
+<!-- 编辑/新增弹窗 -->
+<div class="modal-mask" id="editModal" hidden>
+  <div class="modal" style="width:640px;max-height:88vh;overflow-y:auto">
+    <div class="modal-head"><b id="editTitle" data-i18n="edit_new">新增条目</b><span class="modal-close" id="editClose">×</span></div>
+    <form id="editForm" class="form-grid">
+      <div><label data-i18n="f_name_cn">中文名称 *</label><input name="name_cn" required></div>
+      <div><label data-i18n="f_name_en">英文名称</label><input name="name_en"></div>
+      <div><label data-i18n="f_type">类型 *</label><select name="type">
+        <option>国际会议</option><option>夏校</option><option>线上课程</option>
+      </select></div>
+      <div><label data-i18n="f_discipline">学科 *（如：计算机/AI、生物医学、工程、社科）</label><input name="discipline" list="discList" required>
+        <datalist id="discList">
+          <option value="计算机/AI"><option value="生物医学"><option value="工程"><option value="社科">
+        </datalist>
+      </div>
+      <div><label data-i18n="f_org">主办方</label><input name="org"></div>
+      <div><label data-i18n="f_ccf">等级 / 标签（如 CCF-A、顶流·全奖）</label><input name="ccf"></div>
+      <div><label data-i18n="f_deadline">截止日期（对外展示）</label><input name="deadline"></div>
+      <div><label data-i18n="f_deadline_sort">排序日期 *（YYYY-MM-DD，常年开放填 9999-12-31）</label><input name="deadline_sort" required placeholder="2027-05-01"></div>
+      <div><label data-i18n="f_event">举办时间</label><input name="event_time"></div>
+      <div><label data-i18n="f_url">官网链接</label><input name="url"></div>
+      <div><label data-i18n="f_url2">备用链接</label><input name="url2"></div>
+      <div class="full"><label data-i18n="f_highlight">核心亮点</label><textarea name="highlight" rows="3"></textarea></div>
+      <div class="full"><label data-i18n="f_verify">真实性校验</label><textarea name="verify" rows="2"></textarea></div>
+      <div class="full"><label data-i18n="f_social">公开评价摘要</label><textarea name="social" rows="3"></textarea></div>
+      <div class="full"><label data-i18n="f_social_src">评价来源</label><textarea name="social_src" rows="2"></textarea></div>
+      <div class="full"><div class="ferr" id="editErr"></div></div>
+      <div class="full"><button type="submit" class="btn-main" data-i18n="f_save">保存</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

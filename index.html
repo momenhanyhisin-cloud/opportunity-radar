@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学术机会雷达 · Opportunity Radar</title>
+<meta name="description" content="经核实的学术机会数据库：国际会议、夏校、线上课程，截止状态实时计算，中英双语，支持收藏追踪与每周提醒。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>🎓 学术机会雷达</h1>
+      <div class="subtitle" id="subtitle" data-i18n="subtitle_loading">机会数据加载中…</div>
+    </div>
+    <div class="head-right">
+      <div class="badge-gen" id="genbadge" data-i18n="genbadge">⏱ 截止状态按当日自动计算</div>
+      <button class="lang-toggle" id="langToggle" title="Switch language / 切换语言">EN</button>
+      <div id="authArea"></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <div class="panel">
+    <div class="toolbar">
+      <div class="tabs" id="discTabs"></div>
+      <div class="tabs" id="typeTabs"></div>
+      <div class="tab mine" id="mineToggle" data-i18n="mine">⭐ 我的追踪</div>
+      <div class="search"><span>🔍</span><input id="q" data-i18n-ph="search_ph" placeholder="搜索名称、机构、亮点、等级…"></div>
+    </div>
+    <div class="note" data-i18n-html="note_html">
+      <b>真实性校验：</b>会议仅收录 CCF 目录在列 / IEEE·ACM·ACL 等权威学会主办、且往届论文可查的项目；已剔除承诺「包检索/包录用」的水会特征。
+      <b>数据说明：</b>截止状态由系统按当天日期自动计算（≤7 天标红为紧急），报名前请以官方页面为准二次核对。
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+
+  <div class="panel">
+    <div class="subscribe">
+      <p data-i18n-html="sub_html"><b>📅 每周截止提醒：</b>订阅后每周一收到「未来 30 天内即将截止」的机会摘要邮件，不再错过关键 deadline。</p>
+      <form id="subForm">
+        <input id="subEmail" type="email" data-i18n-ph="sub_ph" placeholder="输入邮箱地址" required>
+        <button class="btn-sub" type="submit" data-i18n="sub_btn">订阅</button>
+      </form>
+      <div id="subMsg" style="flex-basis:100%"></div>
+    </div>
+  </div>
+</div>
+
+<footer data-i18n-html="footer_html">
+  学术机会雷达 · 数据经官网核验，所有链接以官方页面为准，报名前请二次核对<br>
+  <a href="admin.html">管理入口</a> · 登录后可收藏机会至「我的追踪」
+</footer>
+
+<!-- 登录弹窗（auth.js 绑定） -->
+<div class="modal-mask" id="loginModal" hidden>
+  <div class="modal">
+    <div class="modal-head"><b data-i18n="m_title">登录 / 注册</b><span class="modal-close" id="loginClose">×</span></div>
+    <div class="seg" id="loginSeg">
+      <button type="button" class="seg-btn active" data-m="email" data-i18n="m_seg_email">邮箱验证码</button>
+      <button type="button" class="seg-btn" data-m="phone" data-i18n="m_seg_phone">手机验证码</button>
+    </div>
+    <form id="loginEmailForm" class="login-form">
+      <input type="email" id="loginEmail" data-i18n-ph="ph_email" placeholder="邮箱地址" required autocomplete="email">
+      <div class="row">
+        <input type="text" id="emailCode" data-i18n-ph="ph_code" placeholder="验证码" maxlength="6" required inputmode="numeric">
+        <button type="button" class="btn-ghost" id="sendEmailCode" data-i18n="btn_code">获取验证码</button>
+      </div>
+      <div class="ferr" id="emailErr"></div>
+      <button type="submit" class="btn-main" data-i18n="btn_login">登录 / 注册</button>
+    </form>
+    <form id="loginPhoneForm" class="login-form" hidden>
+      <input type="tel" id="loginPhone" data-i18n-ph="ph_phone" placeholder="手机号（11 位）" maxlength="11" required>
+      <div class="row">
+        <input type="text" id="phoneCode" data-i18n-ph="ph_code" placeholder="验证码" maxlength="6" required inputmode="numeric">
+        <button type="button" class="btn-ghost" id="sendPhoneCode" data-i18n="btn_code">获取验证码</button>
+      </div>
+      <div class="ferr" id="phoneErr"></div>
+      <button type="submit" class="btn-main" data-i18n="btn_login">登录 / 注册</button>
+    </form>
+    <div class="divider"><span data-i18n="m_or">或</span></div>
+    <button type="button" class="btn-wechat" id="wechatLoginBtn" data-i18n="m_wechat">💬 微信登录</button>
+    <div class="ferr center" id="loginErr"></div>
+    <p class="login-tip" data-i18n="m_tip">未注册的邮箱 / 手机号验证后将自动注册</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
