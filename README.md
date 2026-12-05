@@ -1,5 +1,7 @@
 # 学术机会雷达 · Opportunity Radar
 
+[![ci](https://github.com/momenhanyhisin-cloud/opportunity-radar/actions/workflows/ci.yml/badge.svg)](https://github.com/momenhanyhisin-cloud/opportunity-radar/actions/workflows/ci.yml)
+
 经核实的学术机会数据库与追踪平台：国际会议、夏校、线上课程，截止状态按当天日期自动计算，中英双语界面，支持收藏追踪、邮件订阅周报与管理后台维护。
 
 > 从静态 HTML 工作台升级而来的全栈应用 —— 数据在线管理、截止状态实时计算、登录收藏追踪、每周邮件提醒、每月自动更新。
@@ -35,6 +37,10 @@ opportunity-radar/
 ```
 
 纯静态前端，无构建步骤。后端为 WorkBuddy 云服务（PostgreSQL + 认证），通过 CDN SDK（`@tencent-ai/workbuddy-cloud-sdk`）直连。
+
+## 🤖 CI
+
+每次 push 自动跑：全部 JS 语法检查（`node --check`）、`js/cloud.js` 配置的 sha256 完整性校验、两个 HTML 页面 sanity 检查。修改 `cloud.js` 后需同步重新生成 `SHA256SUMS`。本仓库为私有仓库，badge 仅对有访问权限的登录用户可见。
 
 ## 🚀 本地运行
 
