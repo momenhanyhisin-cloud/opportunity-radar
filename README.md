@@ -40,7 +40,7 @@ opportunity-radar/
 
 ## 🤖 CI
 
-每次 push 自动跑：全部 JS 语法检查（`node --check`）、`js/cloud.js` 配置的 sha256 完整性校验、两个 HTML 页面 sanity 检查。修改 `cloud.js` 后需同步重新生成 `SHA256SUMS`。本仓库为私有仓库，badge 仅对有访问权限的登录用户可见。
+每次 push 自动跑：全部 JS 语法检查（`node --check`）、`js/cloud.js` 配置的 sha256 完整性校验、两个 HTML 页面 sanity 检查。修改 `cloud.js` 后需同步重新生成 `SHA256SUMS`。
 
 ## 🚀 本地运行
 
